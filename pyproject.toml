@@ -1,0 +1,13 @@
+[project]
+name = "auto-report"
+version = "0.1.0"
+description = "Generate PDF reports for FRC PathPlanner autos"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib",
+  "pillow",
+  "reportlab",
+]
+
+[tool.uv]
+package = false
