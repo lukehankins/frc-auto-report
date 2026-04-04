@@ -728,7 +728,11 @@ def main() -> None:
     parser.add_argument("--field-length", type=float, default=None)
     parser.add_argument("--field-width", type=float, default=None)
     parser.add_argument("--calibrate", action="store_true", help="Capture field corner pixel coordinates")
-    parser.add_argument("--calibration-file", type=Path, default=Path("field_calibration.json"))
+    parser.add_argument(
+        "--calibration-file",
+        type=Path,
+        default=Path("fields/FE-2026-_REBUILT_Playing_Field.json"),
+    )
     parser.add_argument("--flip-path-x", action="store_true", help="Flip path coordinates horizontally")
     parser.add_argument("--flip-path-y", action="store_true", help="Flip path coordinates vertically")
     parser.add_argument("--flip-field-x", action="store_true", help="Flip field image horizontally")
@@ -754,11 +758,13 @@ def main() -> None:
 
     field_image = args.field_image
     if not field_image:
-        local_default = Path.cwd() / "FE-2026-_REBUILT_Playing_Field.png"
+        local_default = Path.cwd() / "fields" / "FE-2026-_REBUILT_Playing_Field.png"
         if local_default.is_file():
             field_image = local_default
         else:
-            raise SystemExit("No field image provided. Use --field-image or place FE-2026-_REBUILT_Playing_Field.png in the working directory.")
+            raise SystemExit(
+                "No field image provided. Use --field-image or place fields/FE-2026-_REBUILT_Playing_Field.png in the working directory."
+            )
     if not field_image.is_file():
         raise SystemExit(f"Field image not found: {field_image}")
 
@@ -776,7 +782,7 @@ def main() -> None:
     if field_length is None or field_width is None:
         raise SystemExit("Field size could not be determined. Provide --field-length and --field-width.")
 
-    default_calibration = Path("field_calibration.json")
+    default_calibration = Path("fields/FE-2026-_REBUILT_Playing_Field.json")
     if default_calibration.is_file():
         calibration = load_calibration(default_calibration)
     elif args.calibration_file.is_file():
